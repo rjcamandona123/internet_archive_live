@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light">
+  <title>Internet Archive Live</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="window">
+    <div class="titlebar">
+      <span class="titlebar-icon" aria-hidden="true">▣</span>
+      <span class="titlebar-text">Internet Archive Live</span>
+      <span class="titlebar-buttons" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span>
+    </div>
+
+    <nav class="menubar" aria-label="Decorative menu">
+      <span><u>F</u>ile</span>
+      <span><u>E</u>dit</span>
+      <span><u>V</u>iew</span>
+      <span><u>G</u>o</span>
+      <span><u>H</u>elp</span>
+    </nav>
+
+    <div class="marquee-bar">
+      <marquee behavior="alternate" scrollamount="3" scrolldelay="60">★ LIVE from your address bar ★ The Wayback Machine never forgets ★</marquee>
+    </div>
+
+    <main class="content">
+      <section class="hero">
+        <span class="new-badge" aria-hidden="true">NEW!</span>
+        <h1>Welcome to Internet Archive Live</h1>
+        <p class="pitch">press the button if you want to archive it live while browsing the internet in realtime based on your current address automatically</p>
+      </section>
+
+      <section class="address" aria-labelledby="addressLabel">
+        <div class="address-label" id="addressLabel">Current address (automatic):</div>
+        <div class="url-box" id="urlBox" title="">Checking this tab…</div>
+      </section>
+
+      <button id="liveBtn" class="live-btn" type="button" title="Archive this page live" disabled>
+        <span class="live-dot" aria-hidden="true"></span><span>Live</span>
+      </button>
+
+      <p id="status" class="status" role="status" aria-live="polite">Reading your current address…</p>
+
+      <div class="actions">
+        <button id="refreshBtn" class="mini-btn" type="button">↻ Check page again</button>
+        <a class="mini-link" href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Wayback Machine ↗</a>
+      </div>
+
+      <hr class="rule">
+
+      <p class="counter">You are visitor <span id="hitCount" class="digits">000000</span> since 1998</p>
+
+      <div class="badges">
+        <span class="badge">Best viewed in 800×600</span>
+        <span class="badge badge-warn">🚧 Under construction 🚧</span>
+      </div>
+    </main>
+
+    <footer class="statusbar">
+      <span id="statusBarText">Starting…</span>
+      <span class="zone">🌐 Internet zone</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

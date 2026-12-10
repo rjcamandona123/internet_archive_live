@@ -1,0 +1,81 @@
+# Internet Archive Live
+# Completed build specification — rewritten after implementation.
+#
+# Run `python3 build.py` to regenerate the per-browser packages in dist/.
+# The popup reads the browser address bar automatically and archives the
+# current live URL when the user presses the "Live" button.
+
+[project]
+name = "Internet Archive Live"
+short_name = "IA Live"
+version = "1.0.0"
+manifest_version = 3
+description = "Archive the page you are browsing, live, with the Internet Archive Wayback Machine."
+source = "."
+repository = "https://github.com/rjcamandona123/internet_archive_live"
+publishing_target = "Firefox Add-ons (AMO)"
+firefox_addon_id = "internet-archive-live@rjcamandona123.github.io"
+build_command = "python3 tools/make_icons.py && python3 build.py"
+
+[interface]
+style = "stylish like 2000s"
+first_page = "Welcome to Internet Archive Live"
+welcome_text = "Welcome to Internet Archive Live"
+description = "press the button if you want to archive it live while browsing the internet in realtime based on your current address automatically"
+window_title = "Internet Archive Live"
+address_source = "the browser's active tab address bar, read automatically and kept live while the popup is open"
+button = { from = "1st page", text = "Live", behavior = "archive the current address bar URL when pressed" }
+retro_details = [
+  "beveled 2000s window chrome",
+  "title bar, menu bar, and status bar",
+  "scrolling marquee banner",
+  "blinking NEW! badge",
+  "green LED visitor counter",
+  "under-construction badge",
+  "starfield background",
+]
+
+[function]
+use = "https://web.archive.org/save/${url_address_live_realtime}"
+url_address_live_realtime = "the active tab URL, re-read from the browser address bar at the moment Live is pressed"
+live_updates = "the popup listens to tabs.onUpdated and tabs.onActivated while it is open"
+open_result_in = "a new active tab"
+allowed_schemes = ["http", "https"]
+permissions = ["activeTab"]
+keyboard_shortcut = "Alt+Shift+A"
+restricted_pages = "chrome://, edge://, about:, file://, and other browser-internal pages are rejected with a warning"
+
+[files]
+manifest = "manifest.json"
+popup = "popup.html"
+styles = "popup.css"
+logic = "popup.js"
+icons = ["icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png"]
+build_script = "build.py"
+icon_generator = "tools/make_icons.py"
+publishing_guide = "PUBLISHING.md"
+gitignore = ".gitignore"
+ci_workflow = ".github/workflows/build.yml"
+
+[build]
+firefox = "dist/firefox"
+chromium = "dist/chromium"
+safari = "dist/safari"
+archives = [
+  "dist/internet-archive-live-firefox.zip",
+  "dist/internet-archive-live-chromium.zip",
+  "dist/internet-archive-live-safari.zip",
+]
+
+[compatibility]
+firefox = "Firefox 109+ (Manifest V3; primary AMO target with Gecko extension ID)"
+chromium = "Chrome, Edge, Brave, Opera, Vivaldi, and other Chromium browsers (Manifest V3, Chromium 88+)"
+safari = "Safari 16.4+ / macOS 13.3+ converted with xcrun safari-web-extension-converter"
+android = "Firefox for Android via AMO, and extension-capable Chromium browsers via dist/chromium"
+safari_note = "The Safari build omits the commands key; keyboard shortcuts are Firefox/Chromium only"
+
+[privacy]
+network_requests = "Only the user-triggered new tab at web.archive.org/save/<current-url>."
+data_collected = "None"
+local_storage = "The decorative visitor counter is stored locally with localStorage."
+host_permissions = "None"

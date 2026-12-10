@@ -181,7 +181,11 @@ def main():
             "data_collection_permissions": {
                 "required": ["none"],
             },
-        }
+        },
+        # An empty gecko_android object opts the add-on into Firefox for
+        # Android using the same version range as desktop. Without this key,
+        # AMO only offers the add-on on desktop Firefox.
+        "gecko_android": {},
     }
     write_target("firefox", firefox_manifest)
 

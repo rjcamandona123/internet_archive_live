@@ -6,6 +6,8 @@ This is the Firefox-first release checklist for:
 - Package: `dist/internet-archive-live-firefox.zip`
 - Add-on ID: `internet-archive-live@rjcamandona123.github.io`
 - Minimum Firefox: 109
+- Firefox for Android: enabled with `browser_specific_settings.gecko_android: {}`,
+  so the AMO listing is offered on Android as well as desktop
 
 ---
 

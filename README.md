@@ -55,8 +55,10 @@ restarts; use AMO for a permanent install.
 
 `build.py` adds the Gecko extension ID
 (`internet-archive-live@rjcamandona123.github.io`), `strict_min_version`,
-repository/homepage metadata, and the required `none` data-collection
-declaration.
+repository/homepage metadata, the required `none` data-collection declaration,
+and an empty `gecko_android` object. Without `gecko_android`, AMO only offers
+the add-on on desktop Firefox; the empty object opts it in to Firefox for
+Android with the same version range.
 
 ### Build the package for AMO
 

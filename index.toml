@@ -68,7 +68,7 @@ archives = [
 ]
 
 [compatibility]
-firefox = "Firefox 109+ (Manifest V3; primary AMO target with Gecko extension ID)"
+firefox = "Firefox 140+ (Manifest V3; primary AMO target with Gecko extension ID and Android opt-in)"
 chromium = "Chrome, Edge, Brave, Opera, Vivaldi, and other Chromium browsers (Manifest V3, Chromium 88+)"
 safari = "Safari 16.4+ / macOS 13.3+ converted with xcrun safari-web-extension-converter"
 android = "Firefox for Android via AMO (opted in with browser_specific_settings.gecko_android), and extension-capable Chromium browsers via dist/chromium"

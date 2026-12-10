@@ -5,8 +5,8 @@ This is the Firefox-first release checklist for:
 - Repository: <https://github.com/rjcamandona123/internet_archive_live>
 - Package: `dist/internet-archive-live-firefox.zip`
 - Add-on ID: `internet-archive-live@rjcamandona123.github.io`
-- Minimum Firefox: 109
-- Firefox for Android: enabled with `browser_specific_settings.gecko_android: {}`,
+- Minimum Firefox: 140 (desktop), 142 (Firefox for Android)
+- Firefox for Android: opted in with `browser_specific_settings.gecko_android`,
   so the AMO listing is offered on Android as well as desktop
 
 ---
@@ -91,28 +91,22 @@ With only `activeTab`, no host permissions, no background scripts, and no
 remote code, validation/signing is usually quick. A public listing can still
 take longer if a human reviewer picks it up.
 
-### Expected lint warnings
+### Lint result
 
 `npx web-ext lint --source-dir dist/firefox` reports **0 errors, 0 notices, and
-2 warnings**:
+0 warnings**:
 
 ```text
-KEY_FIREFOX_UNSUPPORTED_BY_MIN_VERSION
-KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION
+Validation Summary:
+errors          0
+notices         0
+warnings        0
 ```
 
-Both warnings say that `browser_specific_settings.gecko.data_collection_permissions`
-was introduced in Firefox 140 (desktop) / 142 (Android), while
-`strict_min_version` is 109. This is intentional:
-
-- The declaration is **required for new AMO submissions**, so it must stay.
-- Firefox 109–139 simply ignore the unknown key; it does not break the add-on.
-- Raising the minimum version to 140 would drop older Firefox users for no
-  functional gain.
-
-These warnings do not block validation or signing. If you prefer a completely
-clean lint, raise `strict_min_version` to `140.0` in `build.py` and add
-`gecko_android.strict_min_version = "142.0"`, then rebuild.
+The minimum versions (`140.0` desktop, `142.0` Android) match the first Firefox
+releases that understand `browser_specific_settings.gecko.data_collection_permissions`,
+which AMO requires for new submissions. This keeps validation clean while
+supporting every current Firefox release, including Firefox for Android.
 
 ---
 

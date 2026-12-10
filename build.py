@@ -6,7 +6,7 @@ Usage:
 
 Outputs (in dist/):
     chromium/   Chrome, Edge, Brave, Opera, Vivaldi, and other Chromium browsers
-    firefox/    Firefox 109+ (adds a Gecko extension ID)
+    firefox/    Firefox 140+ (adds a Gecko extension ID)
     safari/     Source folder for `xcrun safari-web-extension-converter`
     *.zip       Ready-to-install archives for each build
 
@@ -177,15 +177,17 @@ def main():
     firefox_manifest["browser_specific_settings"] = {
         "gecko": {
             "id": FIREFOX_ID,
-            "strict_min_version": "109.0",
+            "strict_min_version": "140.0",
             "data_collection_permissions": {
                 "required": ["none"],
             },
         },
-        # An empty gecko_android object opts the add-on into Firefox for
-        # Android using the same version range as desktop. Without this key,
-        # AMO only offers the add-on on desktop Firefox.
-        "gecko_android": {},
+        # Opt in to Firefox for Android. Without gecko_android, AMO only
+        # offers the add-on on desktop Firefox. The Android minimum version
+        # matches the first release that understands data_collection_permissions.
+        "gecko_android": {
+            "strict_min_version": "142.0",
+        },
     }
     write_target("firefox", firefox_manifest)
 

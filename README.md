@@ -50,15 +50,14 @@ Firefox users install it with one click — including Firefox for Android.
 3. Choose **Load Temporary Add-on…**.
 4. Select `dist/firefox/manifest.json`.
 
-Requires Firefox 109 or newer. Temporary add-ons disappear when Firefox
+Requires Firefox 140 or newer. Temporary add-ons disappear when Firefox
 restarts; use AMO for a permanent install.
 
 `build.py` adds the Gecko extension ID
 (`internet-archive-live@rjcamandona123.github.io`), `strict_min_version`,
 repository/homepage metadata, the required `none` data-collection declaration,
-and an empty `gecko_android` object. Without `gecko_android`, AMO only offers
-the add-on on desktop Firefox; the empty object opts it in to Firefox for
-Android with the same version range.
+and a `gecko_android` block. Without `gecko_android`, AMO only offers the add-on
+on desktop Firefox; the block opts it in to Firefox for Android.
 
 ### Build the package for AMO
 
@@ -121,7 +120,7 @@ python3 build.py              # create dist/chromium, dist/firefox, dist/safari
 
 | Folder / archive | Browser |
 | --- | --- |
-| `dist/firefox/` | Firefox 109+ (primary) |
+| `dist/firefox/` | Firefox 140+ (primary) |
 | `dist/chromium/` | Chrome, Edge, Brave, Opera, Vivaldi |
 | `dist/safari/` | Safari source for the Xcode converter |
 | `dist/internet-archive-live-*.zip` | Store-ready archives |
@@ -186,8 +185,8 @@ The endpoint and `${url_address_live_realtime}` placeholder come directly from
 
 | Browser | Minimum | Package |
 | --- | --- | --- |
-| **Firefox** | **109+** | **`dist/firefox` / AMO** |
-| Firefox for Android | 109+ | AMO |
+| **Firefox** | **140+** | **`dist/firefox` / AMO** |
+| Firefox for Android | 142+ | AMO |
 | Chrome / Edge / Brave / Opera / Vivaldi | Chromium 88+ | `dist/chromium` |
 | Safari (macOS/iOS/iPadOS) | 16.4+ | `dist/safari` + Xcode converter |
 | Extension-capable Chromium Android browsers | Chromium 88+ | `dist/chromium` |
